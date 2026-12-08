@@ -1,0 +1,9 @@
+.git
+.github
+.gitignore
+README.md
+infra
+bootstrap
+*.tfstate
+*.tfstate.*
+.terraform
