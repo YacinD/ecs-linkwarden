@@ -15,7 +15,7 @@ The application is secured with **HTTPS** through AWS Certificate Manager (ACM) 
 
 ## Architecture Overview
 
-![Architecture diagram](assets/ecs_fargate_arc.jpeg)
+![Linkwarden AWS Architecture Diagram](assets/ecs_linkwarden-arc.jpeg)
 
 
 ### Key Decisions
