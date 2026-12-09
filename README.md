@@ -6,11 +6,12 @@ The application is secured with **HTTPS** through AWS Certificate Manager (ACM) 
 
 ---
 
+
 ## Live Application
 
 **Live Domain:** [linkwarden.ecsv1.online](https://linkwarden.ecsv1.online/)  **⚠️ Note:** Hosted for showcase purposes. May be temporarily unavailable.
 
-![Demo](assets/demo.gif)
+![Linkwarden Live Showcase](assets/showcaselive-ezgif.com-video-to-gif-converter%20(1).gif)
 
 ## Architecture Overview
 
