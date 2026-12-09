@@ -1,3 +1,4 @@
+
 variable "project_name" {
   type = string
 }
@@ -49,9 +50,11 @@ resource "aws_iam_role_policy" "secrets" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Effect   = "Allow"
-      Action   = ["secretsmanager:GetSecretValue"]
-      Resource = "*"
+      Effect = "Allow"
+      Action = [
+        "secretsmanager:GetSecretValue"
+      ]
+      Resource = "arn:aws:secretsmanager:eu-west-2:${var.account_id}:secret:ecs-linkwarden-application-secrets-FHnaaZ"
     }]
   })
 }
@@ -85,9 +88,7 @@ resource "aws_iam_role" "github_actions" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-        }
-        StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repository}:*"
+          "token.actions.githubusercontent.com:sub" = "repo:YacinD@241372063/ecs-linkwarden@1488441700:ref:refs/heads/main"
         }
       }
     }]
@@ -104,16 +105,20 @@ resource "aws_iam_role_policy" "github_actions" {
       {
         Effect = "Allow"
         Action = [
-          "ecr:GetAuthorizationToken",
+          "ecr:GetAuthorizationToken"
+        ]
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
           "ecr:BatchCheckLayerAvailability",
           "ecr:CompleteLayerUpload",
           "ecr:InitiateLayerUpload",
           "ecr:UploadLayerPart",
-          "ecr:PutImage",
-          "ecr:BatchGetImage",
-          "ecr:GetDownloadUrlForLayer"
+          "ecr:PutImage"
         ]
-        Resource = "*"
+        Resource = "arn:aws:ecr:eu-west-2:${var.account_id}:repository/ecs-linkwarden"
       },
       {
         Effect = "Allow"
@@ -129,11 +134,18 @@ resource "aws_iam_role_policy" "github_actions" {
       },
       {
         Effect = "Allow"
-        Action = ["iam:PassRole"]
+        Action = [
+          "iam:PassRole"
+        ]
         Resource = [
           aws_iam_role.ecs_execution.arn,
           aws_iam_role.ecs_task.arn
         ]
+        Condition = {
+          StringEquals = {
+            "iam:PassedToService" = "ecs-tasks.amazonaws.com"
+          }
+        }
       }
     ]
   })
